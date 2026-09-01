@@ -46,6 +46,7 @@ Test data, config, environment handling, reporting hooks.
 
 ### Example Structure
 
+```
 ui/
   tests/
   pages/
@@ -53,3 +54,87 @@ ui/
   core/
   utils/
   config/
+
+```
+
+
+---
+
+## 3. Page Object & Component Design
+
+### Page Objects
+Represent full pages or major flows.  
+Expose high-level actions, not raw locators.
+
+### Components
+Reusable UI fragments (headers, modals, tables).  
+Avoid duplication by modeling common widgets as components.
+
+### Design Principles
+- Single Responsibility: Each page/component has one clear purpose.  
+- No Assertions in Pages: Assertions live in tests; pages only perform actions.  
+- Stable Locators: Prefer data-test attributes over brittle CSS/XPath.
+
+---
+
+## 4. Core Engine (Playwright/Selenium Abstraction)
+
+### Session Management
+Centralized browser/context lifecycle.  
+Handles setup/teardown, parallel runs, and environment URLs.
+
+### Wait Strategy
+Explicit, consistent waiting model.  
+Avoid arbitrary sleeps; use conditions (visible, clickable, stable).
+
+### Error Handling & Recovery
+Graceful failure with diagnostics.  
+Screenshots, logs, HTML dumps on failure.
+
+### Configuration
+Externalized config (env, browser, base URL).  
+Use config files or environment variables, not hard-coded values.
+
+---
+
+## 5. Test Design & Structure
+
+### Test Style
+Scenario-focused, readable tests.  
+Use Given/When/Then or clear arrange/act/assert structure.
+
+### Isolation
+Tests should not depend on each other.  
+Independent setup, deterministic data, cleanup where needed.
+
+### Tagging & Grouping
+Enable selective execution.  
+Tags for smoke, regression, critical paths, feature areas.
+
+---
+
+## 6. CI/CD Integration
+
+### Pipelines
+Integrate UI tests into build and deployment pipelines.  
+Run smoke on each build; regression nightly or per release.
+
+### Quality Gates
+Use test results to gate releases.  
+Fail pipeline on critical test failures or threshold breaches.
+
+### Artifacts
+Persist evidence.  
+Store reports, screenshots, logs for traceability.
+
+---
+
+## 7. Extensibility & Evolution
+
+Framework should adapt as product and team grow.
+
+### Practices
+- Regular refactoring of pages/components.  
+- Introduce new layers (visual testing, accessibility) without breaking core.  
+- Keep architecture documented and versioned in this repo/Wiki.
+
